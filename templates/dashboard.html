@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Your Ticket Transcripts</h1>
+        <p>Welcome back, {{ user.username }}! Here are your ticket transcripts.</p>
+    </div>
+
+    <div class="transcript-stats">
+        <div class="stat-card">
+            <i class="fas fa-ticket-alt"></i>
+            <div class="stat-info">
+                <span class="stat-number">{{ transcripts|length }}</span>
+                <span class="stat-label">Total Tickets</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-check-circle"></i>
+            <div class="stat-info">
+                <span class="stat-number">{{ transcripts|selectattr('status', 'equalto', 'Closed')|list|length }}</span>
+                <span class="stat-label">Closed Tickets</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-history"></i>
+            <div class="stat-info">
+                <span class="stat-number">
+                    {% if transcripts %}
+                        {{ transcripts[0].created_date.split()[0] if transcripts[0].created_date != 'Unknown' else 'N/A' }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </span>
+                <span class="stat-label">Latest Ticket</span>
+            </div>
+        </div>
+    </div>
+
+    {% if transcripts %}
+    <div class="transcript-list">
+        <div class="list-header">
+            <h2>Your Transcripts</h2>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search transcripts...">
+            </div>
+        </div>
+
+        <div class="transcript-grid">
+            {% for transcript in transcripts %}
+            <div class="transcript-card" data-category="{{ transcript.category|lower }}" data-ticket="{{ transcript.ticket_number }}">
+                <div class="card-header">
+                    <div class="ticket-number">
+                        <i class="fas fa-hashtag"></i>
+                        {{ transcript.ticket_number }}
+                    </div>
+                    <div class="ticket-status {{ transcript.status|lower }}">
+                        {{ transcript.status }}
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="category">
+                        <i class="fas fa-tag"></i>
+                        {{ transcript.category }}
+                    </div>
+                    <div class="date">
+                        <i class="fas fa-calendar"></i>
+                        {{ transcript.created_date }}
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <a href="{{ url_for('view_transcript_content', ticket_number=transcript.ticket_number) }}" 
+                       class="view-btn" target="_blank">
+                        <i class="fas fa-eye"></i>
+                        View Transcript
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="no-transcripts">
+        <i class="fas fa-inbox"></i>
+        <h2>No Transcripts Found</h2>
+        <p>You don't have any ticket transcripts yet. When you create tickets in the Discord server, they'll appear here after being closed.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

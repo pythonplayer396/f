@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fab fa-discord"></i>
+            <h1>FxG Transcript Viewer</h1>
+            <p>Login with your Discord account to view your ticket transcripts</p>
+        </div>
+        
+        <div class="login-content">
+            <a href="{{ url_for('login') }}" class="discord-login-btn">
+                <i class="fab fa-discord"></i>
+                Login with Discord
+            </a>
+            
+            <div class="login-info">
+                <h3>What you can do:</h3>
+                <ul>
+                    <li><i class="fas fa-eye"></i> View your ticket transcripts</li>
+                    <li><i class="fas fa-search"></i> Search through your support history</li>
+                    <li><i class="fas fa-download"></i> Download transcript files</li>
+                    <li><i class="fas fa-shield-alt"></i> Secure Discord authentication</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

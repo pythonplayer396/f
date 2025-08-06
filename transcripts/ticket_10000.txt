@@ -1,0 +1,10 @@
+Ticket 10000 Transcript
+Created by: Reinhardt (1238914120179515402)
+Closed by: Reinhardt (1238914120179515402)
+Closing reason: Closed by staff - Reason: fg
+Created at: 2025-07-23 09:21:39.166000+00:00
+Closed at: 2025-07-23 09:21:54.017000+00:00
+==================================================
+
+[2025-07-23 09:21:39] example: [Embed/File]
+[2025-07-23 09:21:54] example: [Embed/File]

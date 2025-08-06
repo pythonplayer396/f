@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FxG Transcript Viewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        {% if session.user %}
+        <nav class="taskbar">
+            <div class="taskbar-left">
+                <div class="logo">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>FxG Transcript Viewer</span>
+                </div>
+                <div class="categories">
+                    {% for category in categories %}
+                    <div class="category-item">{{ category }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="taskbar-right">
+                <div class="user-info">
+                    {% if session.user.avatar %}
+                    <img src="https://cdn.discordapp.com/avatars/{{ session.user.id }}/{{ session.user.avatar }}.png" 
+                         alt="Avatar" class="user-avatar">
+                    {% else %}
+                    <div class="user-avatar-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    {% endif %}
+                    <span class="username">{{ session.user.username }}</span>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        {% endif %}
+        
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+</script>

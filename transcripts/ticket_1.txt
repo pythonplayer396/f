@@ -1,0 +1,10 @@
+Ticket 1 Transcript
+Created by: Reinhardt (1238914120179515402)
+Closed by: Reinhardt (1238914120179515402)
+Closing reason: Manual closure by staff
+Created at: 2025-08-06 10:48:20.731000+00:00
+Closed at: 2025-08-06 10:48:43.119000+00:00
+==================================================
+
+[2025-08-06 10:48:21] Fakepixel Carry Service: <@&1280539104832127008>
+[2025-08-06 10:48:21] Fakepixel Carry Service: [Embed/File]
